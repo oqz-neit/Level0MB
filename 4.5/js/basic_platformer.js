@@ -34,6 +34,7 @@ var player;
 		
 	
 	goal = new GameObject({width:24, height:50, x:platform1.x, y:platform1.y+100, color:"#00ffff"});
+	wall = new GameObject({width:45, height:2000, x:725, color:"000000"})
 	
 
 	var fX = .85;
@@ -125,7 +126,11 @@ function animate()
 	//---------Objective: Save Me!---------------------------------------------------------------------------------------------------- 
 	//---------Add a wall that will stop the player from falling--------------------------------------------------------------------------------
 
-
+while(wall.hitTestPoint(player.right()) && player.vx >= 0)
+ {
+   player.x--;
+   player.vx = 0;
+ }
 	
 	
 
@@ -142,7 +147,7 @@ function animate()
 	platform2.drawRect();
 	
 	player.drawRect();
-	
+	wall.drawRect();
 	//Show hit points
 	player.drawDebug();
 	goal.drawCircle();
