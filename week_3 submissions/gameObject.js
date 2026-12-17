@@ -36,20 +36,35 @@ function GameObject()
     }
     this.left = function()
     {
-        return this.x - width/2;
+        return this.x;
 
     }
     this.right = function()
     {
-        return this.y - this.height/2;
+        return this.x + this.width;
     }
     this.top = function()
     {
-        return this.y - this.height/2
+        return this.y;
     }
     this.bottom = function()
     {
-        return this.y + this.height/2;
+        return this.y + this.height;
     }
+    //bounding box
+    this.hitTestObject = function(obj)
+    {
+        if(this.left() < obj.right()&&
+           this.right() > obj.left()&&
+           this.top() < obj.bottom()&&
+            this.bottom() > obj.top())
+            {
+                return true;
+            }
+            else
+                {
+            return false;
+            }
+    } 
 
 }
